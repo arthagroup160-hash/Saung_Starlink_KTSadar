@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flyer Saung Starling</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow+Condensed:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.flyer {
+  width: 100%;
+  max-width: 480px;
+  background: #0d2b1a;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Stripe atas merah putih */
+.stripe-top { display: flex; height: 10px; }
+.st-r { background: #CC0000; flex: 3; }
+.st-w { background: white; flex: 1; }
+
+/* Hero */
+.hero {
+  background: #0d2b1a;
+  padding: 28px 24px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(204,0,0,0.25) 0%, transparent 70%);
+}
+.hero::after {
+  content: '🌾';
+  position: absolute;
+  right: 20px; top: 15px;
+  font-size: 80px;
+  opacity: 0.12;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #CC0000;
+  color: white;
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  color: white;
+  line-height: 1.0;
+}
+.hero h1 em {
+  color: #F0B84A;
+  font-style: italic;
+  display: block;
+  font-size: 36px;
+}
+
+.hero-tagline {
+  color: rgba(255,255,255,0.65);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 400;
+}
+
+/* Stats bar */
+.stats {
+  background: #CC0000;
+  display: flex;
+  padding: 12px 0;
+}
+.stat {
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.2);
+}
+.stat:last-child { border-right: none; }
+.stat .sv {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #F0B84A;
+  font-weight: 900;
+  line-height: 1;
+}
+.stat .sl {
+  font-size: 9px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 1px;
+  font-family: 'Space Mono', monospace;
+  margin-top: 2px;
+}
+
+/* 3 Pilar */
+.pilar-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+}
+.pilar {
+  padding: 16px 12px;
+  text-align: center;
+}
+.pilar-1 { background: #1a0000; }
+.pilar-2 { background: #0d1e10; }
+.pilar-3 { background: #0a0f20; }
+.pilar .icon { font-size: 26px; margin-bottom: 6px; display: block; }
+.pilar h4 {
+  font-size: 11px;
+  color: #F0B84A;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.pilar p {
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+  font-family: 'Space Mono', monospace;
+}
+
+/* RAB section */
+.rab-section {
+  background: white;
+  padding: 18px 20px;
+}
+.rab-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #999;
+  text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 12px;
+}
+.rab-rows { display: flex; flex-direction: column; gap: 6px; }
+.rab-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.rab-row .rn { color: #333; }
+.rab-row .rv { font-weight: 700; color: #1a4a2e; }
+.rab-divider { height: 1px; background: rgba(0,0,0,0.08); margin: 8px 0; }
+.rab-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #CC0000;
+  padding: 10px 14px;
+  margin-top: 10px;
+}
+.rab-total .rt-label {
+  font-size: 12px;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.rab-total .rt-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: #F0B84A;
+  font-weight: 900;
+}
+
+/* Paket internet */
+.paket-section {
+  background: #f6f0e4;
+  padding: 16px 20px;
+}
+.paket-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #999;
+  text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 10px;
+}
+.paket-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.paket-card {
+  border-radius: 3px;
+  overflow: hidden;
+  text-align: center;
+}
+.pc-head { padding: 8px 6px; }
+.pc-head .pc-speed {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+.pc-head .pc-label {
+  font-size: 8px;
+  color: rgba(255,255,255,0.7);
+  font-family: 'Space Mono', monospace;
+}
+.pc-body { background: white; padding: 8px 6px; }
+.pc-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a4a2e;
+  line-height: 1;
+}
+.pc-per { font-size: 9px; color: #999; font-family: 'Space Mono', monospace; }
+.pc-user { font-size: 9px; color: #666; margin-top: 3px; }
+.p1 .pc-head { background: #1a4a2e; }
+.p2 .pc-head { background: #CC0000; }
+.p2 .pc-price { color: #CC0000; }
+.p3 .pc-head { background: #1a2a6a; }
+.p3 .pc-price { color: #1a2a6a; }
+.rec-badge {
+  font-size: 8px;
+  background: #CC0000;
+  color: white;
+  padding: 2px 6px;
+  font-family: 'Space Mono', monospace;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+/* KTA section */
+.kta-section {
+  background: #1a4a2e;
+  padding: 14px 20px;
+}
+.kta-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #F0B84A;
+  text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 10px;
+}
+.kta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kta-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(201,147,58,0.3);
+  padding: 12px;
+  border-radius: 3px;
+}
+.kta-card h4 { font-size: 13px; color: #F0B84A; margin-bottom: 4px; font-weight: 700; }
+.kta-card .kta-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: white;
+  font-weight: 900;
+  line-height: 1;
+}
+.kta-card p { font-size: 9px; color: rgba(255,255,255,0.6); margin-top: 4px; font-family: 'Space Mono', monospace; line-height: 1.5; }
+
+/* Narasi */
+.narasi {
+  background: #CC0000;
+  padding: 16px 20px;
+}
+.narasi p {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: white;
+  line-height: 1.6;
+  font-style: italic;
+  text-align: center;
+}
+.narasi span {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1.5px;
+  margin-top: 6px;
+  text-align: center;
+  font-style: normal;
+}
+
+/* CTA */
+.cta {
+  background: #0a0a0a;
+  padding: 18px 20px;
+}
+.cta-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #F0B84A;
+  text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.cta-contacts { display: flex; flex-direction: column; gap: 7px; }
+.cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cta-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: #CC0000;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.cta-text { font-size: 13px; color: white; font-weight: 600; }
+.cta-sub { font-size: 10px; color: #666; font-family: 'Space Mono', monospace; }
+
+.cta-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  background: #CC0000;
+  color: white;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+/* Footer */
+.footer {
+  background: #0d2b1a;
+  padding: 10px 20px;
+  text-align: center;
+}
+.footer p {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.7;
+  letter-spacing: .5px;
+}
+.footer p strong { color: #F0B84A; }
+
+/* Stripe bawah */
+.stripe-bot { display: flex; height: 6px; }
+</style>
+</head>
+<body>
+<div class="flyer">
+
+  <!-- Stripe merah putih atas -->
+  <div class="stripe-top">
+    <div class="st-r"></div>
+    <div class="st-w"></div>
+    <div class="st-r"></div>
+    <div class="st-w"></div>
+    <div class="st-r"></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">KTSadar & Bahula Tani Nusantara · Gunungguruh, Sukabumi</div>
+    <h1>Saung<br>Starling<em>Internet Sehat<br>Generasi Bermartabat</em></h1>
+    <p class="hero-tagline">Membangun jaringan internet satelit + PLTS di 500 mdpl.<br>Smart Farming untuk petani. Perlindungan digital untuk generasi.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="sv">100</div>
+      <div class="sl">KK Penerima</div>
+    </div>
+    <div class="stat">
+      <div class="sv">350</div>
+      <div class="sl">Mbps Kecepatan</div>
+    </div>
+    <div class="stat">
+      <div class="sv">24/7</div>
+      <div class="sl">PLTS Backup</div>
+    </div>
+    <div class="stat">
+      <div class="sv">500</div>
+      <div class="sl">mdpl Lokasi</div>
+    </div>
+  </div>
+
+  <!-- 3 PILAR -->
+  <div class="pilar-wrap">
+    <div class="pilar pilar-1">
+      <span class="icon">🛰️</span>
+      <h4>Satelit</h4>
+      <p>Starlink HP<br>150–350 Mbps<br>235 perangkat</p>
+    </div>
+    <div class="pilar pilar-2">
+      <span class="icon">☀️</span>
+      <h4>PLTS</h4>
+      <p>1000 Wp<br>Backup 24 jam<br>Tanpa PLN</p>
+    </div>
+    <div class="pilar pilar-3">
+      <span class="icon">🛡️</span>
+      <h4>Filter</h4>
+      <p>Blokir judi<br>Blokir porno<br>Konten sehat</p>
+    </div>
+  </div>
+
+  <!-- RAB RINGKAS -->
+  <div class="rab-section">
+    <div class="rab-title">Rincian Anggaran Program</div>
+    <div class="rab-rows">
+      <div class="rab-row">
+        <span class="rn">🛰️ Starlink High Performance + Kontrol</span>
+        <span class="rv">Rp 50,6 jt</span>
+      </div>
+      <div class="rab-row">
+        <span class="rn">🔌 Jaringan Fiber + Router Client</span>
+        <span class="rv">Rp 3,2 jt</span>
+      </div>
+      <div class="rab-row">
+        <span class="rn">☀️ PLTS 1000Wp + Baterai + Inverter</span>
+        <span class="rv">Rp 10,5 jt</span>
+      </div>
+      <div class="rab-row">
+        <span class="rn">🏗️ Saung + Instalasi + Operasional</span>
+        <span class="rv">Rp 7,25 jt</span>
+      </div>
+    </div>
+    <div class="rab-total">
+      <span class="rt-label">TOTAL PROGRAM</span>
+      <span class="rt-val">Rp 71.550.000</span>
+    </div>
+  </div>
+
+  <!-- PAKET INTERNET -->
+  <div class="paket-section">
+    <div class="paket-title">Pilihan Paket Internet</div>
+    <div class="paket-grid">
+      <div class="paket-card p1">
+        <div class="pc-head">
+          <div class="pc-speed">5</div>
+          <div class="pc-label">Mbps</div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-price">100rb</div>
+          <div class="pc-per">/bulan</div>
+          <div class="pc-user">1–2 pengguna</div>
+        </div>
+      </div>
+      <div class="paket-card p2">
+        <div class="pc-head">
+          <div class="rec-badge">⭐ TERBAIK</div>
+          <div class="pc-speed">10</div>
+          <div class="pc-label">Mbps</div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-price">150rb</div>
+          <div class="pc-per">/bulan</div>
+          <div class="pc-user">2–4 pengguna</div>
+        </div>
+      </div>
+      <div class="paket-card p3">
+        <div class="pc-head">
+          <div class="pc-speed">20</div>
+          <div class="pc-label">Mbps</div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-price">200rb</div>
+          <div class="pc-per">/bulan</div>
+          <div class="pc-user">3–5 pengguna</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPSI KTA -->
+  <div class="kta-section">
+    <div class="kta-title">Opsi Pendaftaran KTA</div>
+    <div class="kta-grid">
+      <div class="kta-card">
+        <h4>Opsi A — Lunas</h4>
+        <div class="kta-price">Rp 60rb</div>
+        <p>Bayar sekarang<br>KTA langsung terbit<br>Bulan ke-3 GRATIS</p>
+      </div>
+      <div class="kta-card">
+        <h4>Opsi B — Cicil</h4>
+        <div class="kta-price">Rp 20rb</div>
+        <p>Bayar sekarang<br>+ Rp 40rb saat pasang<br>KTA terbit setelah lunas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NARASI MISI -->
+  <div class="narasi">
+    <p>"Kalau bukan kita yang jaga anak-anak kampung kita — siapa? Kalau bukan sekarang — kapan?"</p>
+    <span>NGARIKSA LEWEUNG · NGARIKSA BUDAK URANG · DARI 500 MDL GUNUNGGURUH</span>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-title">Daftar Sekarang · Minimal 100 KK/RW</div>
+    <div class="cta-contacts">
+      <div class="cta-row">
+        <div class="cta-icon">📱</div>
+        <div>
+          <div class="cta-text">083871666136</div>
+          <div class="cta-sub">WhatsApp / Telepon</div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <div class="cta-icon">📧</div>
+        <div>
+          <div class="cta-text">malviejayagroup@gmail.com</div>
+          <div class="cta-sub">Email</div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <div class="cta-icon">📸</div>
+        <div>
+          <div class="cta-text">@btnofficial165</div>
+          <div class="cta-sub">Instagram / Facebook</div>
+        </div>
+      </div>
+    </div>
+    <a class="cta-btn" href="https://wa.me/6283871666136">
+      💬 HUBUNGI KAMI VIA WHATSAPP
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p><strong>KTSadar & Bahula Tani Nusantara</strong><br>
+    SK No. 141.1/18/XI/2021 · ID SIMLUHTAN: 161066<br>
+    Kp. Pasir Ipis, Desa Gunungguruh, Kec. Gunungguruh, Kab. Sukabumi, Jawa Barat 43156</p>
+  </div>
+
+  <!-- Stripe bawah -->
+  <div class="stripe-bot">
+    <div class="st-r"></div>
+    <div class="st-w"></div>
+    <div class="st-r"></div>
+    <div class="st-w"></div>
+    <div class="st-r"></div>
+  </div>
+
+</div>
+</body>
+</html>
